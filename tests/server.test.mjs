@@ -709,7 +709,7 @@ test("GET /api/products supports ?minPrice, ?maxPrice, and ?sort query params (#
 });
 
 
-test("GET /api/products filters by freeDelivery=true (#273)", async() => {
+test("GET /api/products filters by freeDelivery=true (#273)", async () => {
   const freeDelivery = await fetch(`${base}/api/products?freeDelivery=true`);
   const data = await freeDelivery.json();
 
@@ -743,7 +743,7 @@ test("GET /api/products filters by freeDelivery=false (#273)", async () => {
 });
 
 test("GET /api/products rejects invalid freeDelivery values (#273)", async () => {
-   for (const value of ["yes", "1", "no", ""]) {
+  for (const value of ["yes", "1", "no", ""]) {
     const response = await fetch(
       `${base}/api/products?freeDelivery=${value}`
     );
@@ -766,18 +766,20 @@ test("GET /api/products combines freeDelivery with existing filters (#273)", asy
   const data = await response.json();
 
   assert.equal(response.status, 200);
+  assert.ok(data.count > 0);
 
   assert.ok(
-    data.products.every((p) =>
-    p.category.toLowerCase() === "electronics" &&
-    p.price >= 5000
-  )
-);
+    data.products.every(
+      (p) =>
+        p.category.toLowerCase() === "electronics" &&
+        p.price >= 5000
+    )
+  );
 
-for(let i = 1; i<data.products.length; i += 1){
-  assert.ok(data.products[i-1].price <= data.products[i].price);
+  for (let i = 1; i < data.products.length; i += 1) {
+    assert.ok(data.products[i - 1].price <= data.products[i].price);
 
-}
+  }
 });
 test("freeDelivery handles the exact ₹5,000 threshold (#273)", async (t) => {
   const custom = createServer({
@@ -789,25 +791,25 @@ test("freeDelivery handles the exact ₹5,000 threshold (#273)", async (t) => {
   });
 
   await new Promise((resolve) => custom.listen(0, "127.0.0.1", resolve));
-t.after(() => new Promise((resolve) => custom.close(resolve)));
+  t.after(() => new Promise((resolve) => custom.close(resolve)));
 
-const customBase = `http://127.0.0.1:${custom.address().port}`;
-const eligible = await (
-  await fetch(`${customBase}/api/products?freeDelivery=true`)
-).json();
+  const customBase = `http://127.0.0.1:${custom.address().port}`;
+  const eligible = await (
+    await fetch(`${customBase}/api/products?freeDelivery=true`)
+  ).json();
 
-assert.deepEqual(
-  eligible.products.map((p) => p.id),
-  ["exact", "above"]
-);
-const ineligible = await (
-  await fetch(`${customBase}/api/products?freeDelivery=false`)
-).json();
+  assert.deepEqual(
+    eligible.products.map((p) => p.id),
+    ["exact", "above"]
+  );
+  const ineligible = await (
+    await fetch(`${customBase}/api/products?freeDelivery=false`)
+  ).json();
 
-assert.deepEqual(
-  ineligible.products.map((p) => p.id),
-  ["below"]
-);
+  assert.deepEqual(
+    ineligible.products.map((p) => p.id),
+    ["below"]
+  );
 })
 
 
@@ -1053,6 +1055,6 @@ test("HEAD requests suppress response body on plain-text error responses (#219)"
     assert.equal(headRes.headers["content-type"], getRes.headers["content-type"]);
     assert.equal(headRes.headers["content-length"], getRes.headers["content-length"]);
     assert.equal(headRes.rawBody.length, 0);
-    // assert.ok(data.count > 0);
+
   }
 });
