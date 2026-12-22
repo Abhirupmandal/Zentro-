@@ -597,20 +597,20 @@ async function handleApi(req, res, rawPath, searchParams, products, ordersStore,
     if (minPrice !== null && maxPrice !== null && minPrice > maxPrice) {
       return sendJson(res, 400, { error: "minPrice cannot exceed maxPrice" });
     }
-    const rawFreeDelivery = searchParams.get("freeDelivery");
+      const rawFreeDelivery = searchParams.get("freeDelivery");
 
-if (
-  rawFreeDelivery !== null &&
-  rawFreeDelivery !== "true" &&
-  rawFreeDelivery !== "false"
-) {
-  return sendJson(res, 400, {
-    error: "freeDelivery must be true or false",
-  });
-}
+    if (
+      rawFreeDelivery !== null &&
+      rawFreeDelivery !== "true" &&
+      rawFreeDelivery !== "false"
+    ) {
+      return sendJson(res, 400, {
+        error: "freeDelivery must be true or false",
+      });
+    }
 
-const freeDelivery =
-  rawFreeDelivery === null ? null : rawFreeDelivery === "true";
+    const freeDelivery =
+      rawFreeDelivery === null ? null : rawFreeDelivery === "true";
 
     const sortParam = searchParams.get("sort");
     if (sortParam !== null && !VALID_PRODUCT_SORTS.has(sortParam)) {
